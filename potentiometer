@@ -1,0 +1,24 @@
+#include <Servo.h>
+Servo s1;
+
+
+
+void setup() {
+ pinMode(8, OUTPUT);
+ 
+ pinMode(A1, INPUT);
+ 
+ s1.attach(7);
+ s1.write(0);
+
+}
+
+void loop() {
+  int value = analogRead(A1);
+  Serial.println(value);
+  int angle =map (value, 0, 1023, 0, 180);
+  
+  s1.write(angle);
+}
+ 
+  
